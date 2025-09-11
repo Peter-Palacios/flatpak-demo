@@ -1,0 +1,29 @@
+name: Flatpak Build & Artifact push
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Flatpak tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak --system remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak --system install -y flathub org.gnome.Sdk//48 org.gnome.Platform//48
+
+      - name: Build repo
+        run: |
+          flatpak-builder --force-clean --repo=repo build-dir org.flatkpak.demo.yml
+
+      - name: Create bundle
+        run: |
+          flatpak build-bundle repo GtkDemo.flatpak com.example.GtkDemo
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GtkDemo.flatpak
+          path: GtkDemo.flatpak
