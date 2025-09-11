@@ -1,0 +1,15 @@
+app-id: com.example.GtkDemo
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: gtk-demo
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=network
+modules:
+  - name: gtk-demo
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: src
