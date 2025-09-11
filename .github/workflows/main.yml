@@ -11,12 +11,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
-          flatpak --system remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak --system install -y flathub org.gnome.Sdk//48 org.gnome.Platform//48
+          flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak --user install -y flathub org.gnome.Sdk//48 org.gnome.Platform//48
 
       - name: Build repo
         run: |
-          flatpak-builder --force-clean --repo=repo build-dir org.flatkpak.demo.yml
+          flatpak-builder --user --force-clean --repo=repo build-dir org.flatkpak.demo.yml
 
       - name: Create bundle
         run: |
